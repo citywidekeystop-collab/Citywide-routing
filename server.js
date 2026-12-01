@@ -39,7 +39,7 @@ const requiredLive = () => process.env.ENABLE_LIVE_SUBMISSIONS === 'true'
 const config = () => ({
   contactPhone: process.env.CONTACT_PHONE || '443-578-1686',
   contactEmail: process.env.CONTACT_EMAIL || '',
-  platformName: 'Find Me a Locksmith',
+  platformName: 'Licensed Locksmith Finder',
   platformType: 'locksmith_referral',
   serviceRegion: process.env.SERVICE_REGION || 'Harford County, Maryland',
   live: requiredLive(),
@@ -265,5 +265,5 @@ app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], m
 app.use((_, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 const port = Number(process.env.PORT || 3000);
 initializeDb().then(() => app.listen(port, () => {
-  console.log(`Find Me a Locksmith on port ${port}. Live submissions: ${requiredLive()}`);
+  console.log(`Licensed Locksmith Finder on port ${port}. Live submissions: ${requiredLive()}`);
 })).catch(err => { console.error('Database initialization failed:', err.message); process.exit(1); });
