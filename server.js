@@ -29,7 +29,7 @@ app.use(helmet({
 app.use(express.json({ limit: '20kb' }));
 // Keep the incomplete preview out of search results until real requests can be received.
 app.use((req, res, next) => {
-  if (!requiredLive()) res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  if (process.env.ENABLE_SEARCH_INDEXING !== 'true') res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   next();
 });
 
@@ -95,7 +95,7 @@ function publicSiteUrl() {
 }
 app.get('/robots.txt', (_, res) => {
   const origin = publicSiteUrl();
-  res.type('text/plain').send(!requiredLive() ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ''}`);
+  res.type('text/plain').send(process.env.ENABLE_SEARCH_INDEXING !== 'true' ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ''}`);
 });
 app.get('/sitemap.xml', (_, res) => {
   const origin = publicSiteUrl();
