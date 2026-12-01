@@ -99,3 +99,45 @@
   outline-offset: 3px;
 }
 .hero-grid > * { min-width: 0; }
+
+.site-header .brand-icon {
+  filter: drop-shadow(0 2px 3px rgb(13 73 150 / 24%));
+}
+.site-header .brand-words strong {
+  font-size: clamp(1.06rem, 3.9vw, 1.42rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.site-header .brand-words small {
+  margin-top: .25rem;
+  color: #295482;
+  font-size: .62rem;
+  letter-spacing: .12em;
+}
+.hero-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  padding: .53rem .8rem;
+  color: #83dfff;
+  background: #09192e;
+  border: 1px solid currentColor;
+  font-size: clamp(.65rem, 2.65vw, .76rem);
+  letter-spacing: .075em;
+  text-shadow: 0 0 .42rem currentColor;
+  animation: service-request-neon .8s steps(1, end) infinite;
+}
+.hero-copy .eyebrow .green-dot {
+  flex: none;
+  margin: 0;
+  background: currentColor;
+  box-shadow: 0 0 .45rem currentColor;
+}
+@keyframes service-request-neon {
+  0%, 100% { color: #83dfff; }
+  50% { color: #ff8995; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy .eyebrow { animation: none; }
+}
