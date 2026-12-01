@@ -100,7 +100,7 @@ form.addEventListener('submit', async e => {
   }
   submit.disabled = true; submit.textContent = 'Sending request…';
   const url = new URLSearchParams(location.search);
-  const source = [url.get('utm_source'),url.get('utm_campaign')].filter(Boolean).join(' / ').slice(0, 150) || 'website';
+  const source = [url.get('source'),url.get('utm_source'),url.get('utm_campaign')].filter(Boolean).join(' / ').slice(0, 150) || 'website';
   const data = {
     ...state,
     zipCode: readField('zip'), propertyType: readField('property'), streetAddress: readField('street'),
@@ -131,8 +131,13 @@ document.getElementById('newRequest').addEventListener('click', () => {
   document.querySelector('.steps-head').hidden = false;
   document.querySelector('.progress-rail').hidden = false; goToStep(1);
 });
-const selectedJob = new URLSearchParams(location.search).get('job');
+const pageParams = new URLSearchParams(location.search);
+const selectedJob = pageParams.get('job');
 if (selectedJob && locksmithJobs.includes(selectedJob)) state.jobType = selectedJob;
+const pageZip = pageParams.get('zip');
+const pageCity = pageParams.get('city');
+if (pageZip && /^\\d{5}$/.test(pageZip)) document.getElementById('zip').value = pageZip;
+if (pageCity) document.getElementById('city').value = pageCity.slice(0,80);
 renderJobs(); document.getElementById('year').textContent = String(new Date().getFullYear());
 fetch('/api/config').then(r => r.json()).then(config => {
   isLive = !!config.live;
