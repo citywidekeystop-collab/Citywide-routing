@@ -136,7 +136,7 @@ const selectedJob = pageParams.get('job');
 if (selectedJob && locksmithJobs.includes(selectedJob)) state.jobType = selectedJob;
 const pageZip = pageParams.get('zip');
 const pageCity = pageParams.get('city');
-if (pageZip && /^\\d{5}$/.test(pageZip)) document.getElementById('zip').value = pageZip;
+if (pageZip && /^\d{5}$/.test(pageZip)) document.getElementById('zip').value = pageZip;
 if (pageCity) document.getElementById('city').value = pageCity.slice(0,80);
 renderJobs(); document.getElementById('year').textContent = String(new Date().getFullYear());
 fetch('/api/config').then(r => r.json()).then(config => {
