@@ -6,6 +6,7 @@ const rateLimit = require('express-rate-limit');
 const { Pool } = require('pg');
 const { randomUUID, createHmac, timingSafeEqual } = require('crypto');
 const path = require('path');
+const fs = require('fs');
 
 const app = express();
 app.disable('x-powered-by');
@@ -37,11 +38,11 @@ const requiredLive = () => process.env.ENABLE_LIVE_SUBMISSIONS === 'true'
   && process.env.COMPLIANCE_REVIEW_COMPLETE === 'true'
   && !!process.env.ADMIN_PASSWORD;
 const config = () => ({
-  contactPhone: process.env.CONTACT_PHONE || '',
+  contactPhone: process.env.CONTACT_PHONE || '443-578-1686',
   contactEmail: process.env.CONTACT_EMAIL || '',
   platformName: 'Find Me a Locksmith',
   platformType: 'locksmith_referral',
-  serviceRegion: process.env.SERVICE_REGION || 'Harford County, Baltimore County & Baltimore City, Maryland',
+  serviceRegion: process.env.SERVICE_REGION || 'Harford County, Maryland',
   live: requiredLive(),
   siteUrl: process.env.SITE_URL || ''
 });
@@ -77,7 +78,14 @@ async function initializeDb() {
 }
 
 // SEO discovery: no invented canonical domain in preview mode.
-const indexablePaths = ["/", "/services/locksmith-near-me", "/services/emergency-locksmith", "/services/car-lockout", "/services/house-lockout", "/services/lock-rekeying", "/services/lock-installation", "/services/car-key-replacement", "/services/commercial-locksmith"];
+const baseIndexablePaths = ["/", "/services/locksmith-near-me", "/services/emergency-locksmith", "/services/car-lockout", "/services/house-lockout", "/services/lock-rekeying", "/services/lock-installation", "/services/car-key-replacement", "/services/commercial-locksmith"];
+let generatedHarfordPaths = [];
+try {
+  generatedHarfordPaths = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'harford-seo-manifest.json'), 'utf8'));
+} catch (err) {
+  console.warn('Harford SEO manifest not generated yet:', err.message);
+}
+const indexablePaths = [...baseIndexablePaths, ...generatedHarfordPaths];
 function publicSiteUrl() {
   const value = process.env.SITE_URL || '';
   try {
