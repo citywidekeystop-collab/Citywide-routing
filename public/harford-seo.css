@@ -1,0 +1,11 @@
+:root{--hf-blue:#245ee8;--hf-ink:#10263f;--hf-muted:#5d7084}
+.hf-header{display:flex;justify-content:space-between;align-items:center;padding:18px max(22px,calc((100vw - 1120px)/2));border-bottom:1px solid #e6edf5;background:#fff;gap:16px}
+.hf-brand{font-weight:850;color:var(--hf-ink);letter-spacing:-.03em}.hf-dashboard{font-weight:750;color:var(--hf-blue);font-size:.9rem}
+.hf-main{max-width:1080px;margin:auto;padding:28px 22px 70px}.hf-crumb{font-size:.8rem;color:#738398;margin-bottom:22px}.hf-crumb a{text-decoration:underline}
+.hf-hero{padding:clamp(26px,5vw,54px);border-radius:26px;background:linear-gradient(125deg,#eef4ff,#f9fbff 65%,#e8f2ff);border:1px solid #dfe9fb}
+.hf-kicker{font-size:.75rem;letter-spacing:.13em;font-weight:850;color:#3566c3}.hf-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:15px 0}.hf-lead{font-size:1.1rem;max-width:760px;line-height:1.7}
+.hf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.hf-actions a,.hf-request{display:inline-flex;justify-content:center;align-items:center;border-radius:12px;padding:13px 19px;font-weight:850;text-decoration:none}.hf-call{background:#10263f;color:#fff}.hf-text{background:#fff;border:1px solid #d7e2f1;color:#10263f}.hf-request{background:#245ee8;color:#fff}.hf-response{font-weight:800;color:#1c7959;margin:14px 0 0}
+.hf-section{padding:30px 4px;border-bottom:1px solid #e8edf3}.hf-section h2,.hf-nearby h2{font-size:1.7rem;margin-bottom:12px}.hf-section p,.hf-section li{color:#5d7084;line-height:1.8}.hf-section h3{font-size:1.12rem;margin-top:18px}
+.hf-how{background:#f8faff;padding:25px 28px;border:1px solid #e7edf6;border-radius:18px;margin-top:24px}.hf-how ol{padding-left:22px}.hf-nearby{padding:28px 4px}.hf-nearby a{color:#245ee8;text-decoration:underline;margin-right:8px;line-height:2}
+.hf-footer{border-top:1px solid #e6edf5;padding:24px 4px;color:#687b8f;font-size:.9rem}.hf-footer a{color:#245ee8;font-weight:750}
+@media(max-width:640px){.hf-header{padding:15px 18px}.hf-brand{font-size:.9rem}.hf-dashboard{font-size:.8rem}.hf-main{padding:20px 14px 48px}.hf-actions{display:grid;grid-template-columns:1fr}.hf-actions a{width:100%}.hf-hero{border-radius:18px}}
