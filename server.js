@@ -85,6 +85,18 @@ try {
   console.warn('Harford SEO manifest not generated yet:', err.message);
 }
 const indexablePaths = [...baseIndexablePaths, ...generatedHarfordPaths];
+const finderPath = '/harford/harford-county-locksmith-service-areas.html#find-local-service';
+app.get('/find-local-service', (req, res) => {
+  const { area, job } = req.query;
+  if (typeof area !== 'string' || typeof job !== 'string' ||
+      !/^[a-z0-9-]{1,80}$/.test(area) || !/^[a-z0-9-]{1,80}$/.test(job)) {
+    return res.redirect(finderPath);
+  }
+  const prefix = `/harford/${area}-${job}-`;
+  const destination = generatedHarfordPaths.find(path =>
+    path.startsWith(prefix) && /^\d{5}\.html$/.test(path.slice(prefix.length)));
+  return res.redirect(destination || finderPath);
+});
 function publicSiteUrl() {
   const value = process.env.SITE_URL || '';
   try {
