@@ -5,11 +5,13 @@
   "description": "Customer-first locksmith request platform",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node scripts/generate-harford-pages.js && node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check public/app.js && node --check public/admin.js"
+    "check": "node --check server.js && node --check public/app.js && node --check public/admin.js && node --check scripts/generate-harford-pages.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
