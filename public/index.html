@@ -10,21 +10,13 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/seo.css">
   <script defer src="/app.js"></script>
-</head>
+<style>.match-banner{display:grid;gap:4px;padding:12px 14px;border-left:3px solid #2563eb;background:#e4edff;border-radius:10px;margin-bottom:12px;font-size:14px;line-height:1.4;color:#18375e}.match-banner span{font-size:12px}.emergency-led{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:fit-content;background:#101a2b;color:#fff!important;border:1px solid #527cff;border-radius:9px;padding:10px 12px;margin-bottom:14px;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.04em}.emergency-led small{font-size:10px;font-weight:500}.led-dot{width:10px;height:10px;border-radius:50%;background:#ff5353;animation:ledPulse 2.5s ease-in-out infinite}@keyframes ledPulse{0%,100%{background:#ff5353;box-shadow:0 0 8px #ff5353}50%{background:#6899ff;box-shadow:0 0 8px #6899ff}}.lock-offer{display:flex;align-items:center;gap:12px;background:linear-gradient(125deg,#10263f,#145ce0);color:white!important;padding:16px;border-radius:16px;text-decoration:none;margin:14px 0 4px;box-shadow:0 8px 22px #145ce026}.lock-offer span:nth-child(2){display:grid;gap:4px;flex:1}.lock-offer strong{font-size:26px;color:#ffe18a}.lock-offer b{font-size:16px}.lock-offer small,.offer-note{font-size:12px}.offer-note{margin:0 0 12px;color:#475569}.brand-icon{animation:none!important}@media(prefers-reduced-motion:reduce){.led-dot{animation:none}}</style></head>
 <body>
   <div class="demo-ribbon" id="demoRibbon" hidden>Preview mode — requests are not being submitted yet. Configure the backend before launch.</div>
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="/" class="brand" aria-label="Find Me a Locksmith home">
-        <span class="brand-icon" aria-hidden="true"><svg class="brand-symbol" viewBox="0 0 72 82" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="36" cy="75" rx="24" ry="5" fill="#BBD1F2" opacity=".62"/>
-  <g class="brand-symbol-turn">
-    <path d="M22 30v-8a14 14 0 0 1 28 0v8" stroke="#0C274B" stroke-width="8" stroke-linecap="round" fill="none"/>
-    <path d="M36 69C28 60 10 46 10 33a26 26 0 0 1 52 0c0 13-18 27-26 36Z" fill="#1263EF"/>
-    <circle cx="36" cy="34" r="5.2" fill="#FFFFFF"/>
-    <path d="M32.8 37.3h6.4l2.4 13.2a2 2 0 0 1-2 2.5h-7.2a2 2 0 0 1-2-2.5l2.4-13.2Z" fill="#FFFFFF"/>
-  </g>
-</svg></span><span class="brand-words"><strong>Find Me a <span class="brand-blue">Locksmith</span></strong><small>CONNECTING CUSTOMERS WITH LOCAL PROVIDERS</small></span>
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><path d="M32 3 57 13v19c0 13-12 23-25 29C19 55 7 45 7 32V13Z" fill="#145ce0" stroke="#10263f" stroke-width="2"/><rect x="19" y="29" width="26" height="21" rx="4" fill="white"/><path d="M24 29v-8a8 8 0 0 1 16 0v8" fill="none" stroke="white" stroke-width="5"/><circle cx="32" cy="37" r="3" fill="#145ce0"/><path d="M32 39v5" stroke="#145ce0" stroke-width="3"/></svg></span><span class="brand-words"><strong>Find Me a <span class="brand-blue">Locksmith</span></strong><small>CONNECTING CUSTOMERS WITH LOCAL PROVIDERS</small></span>
       </a>
       <nav aria-label="Main navigation" class="main-nav"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#areas">Locations</a></nav>
       <a href="#request" class="nav-cta">Get help <span aria-hidden="true">→</span></a>
@@ -35,10 +27,10 @@
     <section class="hero">
       <div class="hero-sheen" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy"><div class="match-banner"><strong>Local licensed locksmith matching</strong><span>We help connect you with the right locksmith for your location, vehicle, home or business. Confirm licensing and pricing with your provider before booking.</span></div><a class="emergency-led" href="tel:+14435781686"><span class="led-dot"></span> 24HR EMERGENCY HELP <small>Call for availability</small></a>
           <div class="eyebrow"><span class="green-dot"></span> LOCAL LOCKSMITH SERVICE REQUESTS</div>
           <h1>Find a <em>locksmith near you.</em><br>Start here.</h1>
-          <p class="hero-sub">Locked out? Lost your car keys? Need locks changed? Tell us what happened and where you need help. Find Me a Locksmith is a referral platform, not a locksmith company. We review requests and may connect you with a participating local locksmith.</p>
+          <a class="lock-offer" href="sms:+14435781686"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v4"/></svg><span><strong>25% OFF</strong><b>Need new locks installed?</b><small>Up to 4 new keys · Tap to text for offer</small></span><span aria-hidden="true">→</span></a><p class="offer-note">Ask for offer eligibility and final pricing before booking.</p><p class="hero-sub">Locked out? Lost your car keys? Need locks changed? Tell us what happened and where you need help. Find Me a Locksmith is a referral platform, not a locksmith company. We review requests and may connect you with a participating local locksmith.</p>
           <div class="hero-chips"><div class="hero-feature-chip"><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#key"></use></svg> Car key replacement</span></div><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#car"></use></svg> Car &amp; home lockouts</span><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#key"></use></svg> Rekey &amp; lock changes</span><span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#building"></use></svg> Business locksmiths</span></div>
           <div class="hero-trust"><span class="trust-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#shield"></use></svg></span><span>One simple request. Clear follow-up.<small>No obligation to book.</small></span></div>
         </div>
