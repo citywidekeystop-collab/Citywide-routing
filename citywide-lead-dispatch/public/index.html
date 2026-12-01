@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Citywide | Lead Dispatch</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263b54;--gold:#e6b84b;--muted:#93a6bb;--white:#f5f8fc;--green:#39c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#18334d 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.45 Inter,system-ui,Arial}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,42px);border-bottom:1px solid var(--line);background:#081522d9;position:sticky;top:0;z-index:3;backdrop-filter:blur(16px)}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f2cc70,#a87820);display:grid;place-items:center;color:#101b28;font-weight:900;font-size:20px}.brand strong{display:block;letter-spacing:.04em}.brand small{color:var(--muted)}
+.wrap{max-width:1440px;margin:auto;padding:28px clamp(14px,3vw,36px) 60px}.top{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:22px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(27px,4vw,40px);margin:5px 0}.sub{color:var(--muted);margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:10px;padding:10px 14px;font-weight:700}button.primary{background:linear-gradient(135deg,#f0c96a,#c28a27);color:#101722;border:0}button:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}.stat,.panel{background:linear-gradient(145deg,#12243a,#0d1b2c);border:1px solid var(--line);border-radius:16px}.stat{padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:5px}
+.panel{padding:18px;margin-top:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.field{background:#091727;border:1px solid var(--line);border-radius:9px;color:var(--white);padding:11px 12px;min-width:150px}.field.search{flex:1;min-width:220px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #20334a;vertical-align:top}td small{display:block;color:var(--muted);margin-top:3px}.pill{display:inline-block;border:1px solid #40556d;border-radius:99px;padding:4px 9px;font-size:11px;color:#d7e4f1}.empty{text-align:center;color:var(--muted);padding:32px}
+.overlay{position:fixed;inset:0;background:#020812c9;display:none;place-items:center;padding:18px;z-index:8}.modal{width:min(620px,100%);background:#102138;border:1px solid var(--line);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.group{display:flex;flex-direction:column;gap:6px}.group label{font-size:12px;color:var(--muted)}.group.full{grid-column:1/-1}textarea.field{min-height:85px;resize:vertical}.login{max-width:420px;margin:12vh auto;padding:26px}.login .field{width:100%}.note{color:var(--muted);font-size:12px}.hidden{display:none!important}.link{color:#e9c56f;text-decoration:none}.status{background:#0b1929;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:7px}.status:focus,.field:focus{outline:1px solid var(--gold)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:span 2}.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.group.full{grid-column:auto}header{padding:14px}.wrap{padding-top:20px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">C</div><div><strong>CITYWIDE ROADside LOCK & KEY</strong><small>24/7 Lead Dispatch • Maryland</small></div></div><div id="connection" class="pill">Secure sign-in required</div></header>
+<main class="wrap">
+<section id="login" class="panel login"><div class="eyebrow">Owner access</div><h1>Lead Dispatch</h1><p class="sub">Sign in to view and manage Citywide leads.</p><input id="password" class="field" type="password" placeholder="Dashboard password" autocomplete="current-password"><p><button class="primary" id="loginBtn">Sign in</button></p><p class="note">Your dashboard password is checked securely by the server. It is not saved in browser storage.</p><div id="loginError" class="note"></div></section>
+<section id="app" class="hidden">
+<div class="top"><div><div class="eyebrow">Operations center / Maryland</div><h1>Lead Dispatch</h1><p class="sub">Capture, qualify, follow up, and book locksmith jobs.</p></div><div class="actions"><button id="refresh">↻ Refresh</button><button class="primary" id="addLead">＋ Add lead</button><button id="logout">Sign out</button></div></div>
+<div class="stats"><div class="stat"><span>Total leads</span><strong id="sTotal">0</strong></div><div class="stat"><span>New</span><strong id="sNew">0</strong></div><div class="stat"><span>Qualified</span><strong id="sQualified">0</strong></div><div class="stat"><span>Contacted</span><strong id="sContacted">0</strong></div><div class="stat"><span>Booked</span><strong id="sBooked">0</strong></div></div>
+<div class="panel"><div class="toolbar"><input id="search" class="field search" placeholder="Search name, phone, location or service"><select id="filter" class="field"><option>All</option><option>New</option><option>Qualified</option><option>Contacted</option><option>Booked</option><option>Closed</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Lead / Source</th><th>Service</th><th>Location</th><th>Contact</th><th>Received</th><th>Status</th><th>Original post</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Sign in to load leads.</td></tr></tbody></table></div></div>
+<p class="note">Lead sources are added only through authorized integrations or manual entry. Public posts do not automatically grant permission to send private messages.</p>
+</section></main>
+<div class="overlay" id="modal"><div class="modal"><h2>Add a lead</h2><form id="leadForm" class="grid">
+<div class="group"><label>Source</label><select class="field" name="source"><option>Manual</option><option>Phone call</option><option>Website</option><option>Google</option><option>Nextdoor</option><option>Facebook</option><option>Instagram</option><option>Reddit</option><option>Referral</option></select></div>
+<div class="group"><label>Customer name</label><input class="field" name="customer_name" placeholder="Name"></div>
+<div class="group"><label>Phone / public contact</label><input class="field" name="contact" placeholder="Phone or approved contact"></div>
+<div class="group"><label>Maryland location</label><input class="field" name="location" placeholder="City / ZIP"></div>
+<div class="group"><label>Service needed</label><select class="field" name="service"><option>House lockout</option><option>Car lockout</option><option>Business lockout</option><option>Rekeying</option><option>Lock replacement</option><option>Deadbolt / smart lock</option><option>Car key / fob</option><option>Commercial hardware</option><option>Access control</option><option>Safe service</option><option>Other locksmith service</option></select></div>
+<div class="group"><label>Original post / lead URL</label><input class="field" name="source_url" placeholder="https://..."></div>
+<div class="group full"><label>Details / customer request</label><textarea class="field" name="details" placeholder="What do they need? When? Any relevant details?"></textarea></div>
+<div class="group full" style="flex-direction:row;justify-content:flex-end"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save lead</button></div>
+</form></div></div>
+<script>
+let adminPassword = "";
+const $ = id => document.getElementById(id);
+async function api(url, options={}) {
+ const res = await fetch(url,{...options,headers:{"Content-Type":"application/json","x-admin-password":adminPassword,...(options.headers||{})}});
+ if(res.status===401) { logout(); throw new Error("Please sign in again."); }
+ const data=await res.json(); if(!res.ok) throw new Error(data.error||"Request failed"); return data;
+}
+function logout(){adminPassword="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("connection").textContent="Secure sign-in required";}
+$("loginBtn").onclick=async()=>{adminPassword=$("password").value;try{await api("/api/session");$("login").classList.add("hidden");$("app").classList.remove("hidden");$("connection").textContent="Connected securely";$("loginError").textContent="";await load();}catch(e){$("loginError").textContent=e.message;adminPassword="";}};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("logout").onclick=logout;$("refresh").onclick=load;$("filter").onchange=load;$("search").oninput=()=>{clearTimeout(window.searchDelay);window.searchDelay=setTimeout(load,250)};
+async function load(){try{const [s,l]=await Promise.all([api("/api/stats"),api("/api/leads?status="+encodeURIComponent($("filter").value)+"&q="+encodeURIComponent($("search").value))]);for(const k of ["Total","New","Qualified","Contacted","Booked"])$("s"+k).textContent=s[k==="Total"?"total":k]??0;render(l.leads);}catch(e){console.error(e);}}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(leads){$("rows").innerHTML=leads.length?leads.map(x=>`<tr><td><strong>${esc(x.customer_name||"New inquiry")}</strong><small>${esc(x.source)}</small></td><td>${esc(x.service)}</td><td>${esc(x.location||"—")}</td><td>${esc(x.contact||"—")}</td><td>${new Date(x.created_at).toLocaleString()}</td><td><select class="status" data-id="${x.id}">${["New","Qualified","Contacted","Booked","Closed"].map(v=>`<option ${x.status===v?"selected":""}>${v}</option>`).join("")}</select></td><td>${x.source_url?`<a class="link" target="_blank" rel="noopener" href="${esc(x.source_url)}">Open post ↗</a>`:"—"}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">No leads yet. Add your first lead to get started.</td></tr>';}
+$("rows").addEventListener("change",async e=>{if(e.target.matches("select[data-id]")){try{await api("/api/leads/"+e.target.dataset.id,{method:"PATCH",body:JSON.stringify({status:e.target.value})});await load();}catch(err){alert(err.message);}}});
+$("addLead").onclick=()=>$("modal").style.display="grid";$("cancel").onclick=()=>$("modal").style.display="none";
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").style.display="none"};
+$("leadForm").onsubmit=async e=>{e.preventDefault();const body=Object.fromEntries(new FormData(e.target).entries());try{await api("/api/leads",{method:"POST",body:JSON.stringify(body)});e.target.reset();$("modal").style.display="none";await load();}catch(err){alert(err.message);}};
+</script></body></html>
