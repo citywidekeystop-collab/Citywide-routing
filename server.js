@@ -34,9 +34,8 @@ app.use((req, res, next) => {
 });
 
 const requiredLive = () => process.env.ENABLE_LIVE_SUBMISSIONS === 'true'
-  && !!process.env.DATABASE_URL
   && process.env.COMPLIANCE_REVIEW_COMPLETE === 'true'
-  && !!process.env.ADMIN_PASSWORD;
+  && (!!process.env.DATABASE_URL || (!!process.env.LEAD_WEBHOOK_URL && !!process.env.LEAD_WEBHOOK_SECRET));
 const config = () => ({
   contactPhone: process.env.CONTACT_PHONE || '443-578-1686',
   contactEmail: process.env.CONTACT_EMAIL || '',
@@ -184,16 +183,18 @@ app.post('/api/leads', leadsLimiter, async (req, res) => {
     return res.status(400).json({ error: 'Please check your request details and contact permission.' });
   }
   try {
-    await pool.query(`INSERT INTO service_leads
-      (id, service_category, job_type, property_type, urgency, zip_code, street_address, city,
-       full_name, phone, email, project_details, consent_at, marketing_opt_in, source)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,now(),$13,$14)`,
-      [lead.id, lead.serviceCategory, lead.jobType, lead.propertyType, lead.urgency,
-       lead.zipCode, lead.streetAddress, lead.city, lead.fullName, lead.phone,
-       lead.email, lead.projectDetails, lead.marketingOptIn, lead.source]);
-    // A committed lead is never lost if an optional external alert fails.
+    if (pool) {
+      await pool.query(`INSERT INTO service_leads
+        (id, service_category, job_type, property_type, urgency, zip_code, street_address, city,
+         full_name, phone, email, project_details, consent_at, marketing_opt_in, source)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,now(),$13,$14)`,
+        [lead.id, lead.serviceCategory, lead.jobType, lead.propertyType, lead.urgency,
+         lead.zipCode, lead.streetAddress, lead.city, lead.fullName, lead.phone,
+         lead.email, lead.projectDetails, lead.marketingOptIn, lead.source]);
+    }
     const status = await notifyLead(lead);
-    await pool.query('UPDATE service_leads SET notification_status=$1 WHERE id=$2', [status, lead.id]).catch(() => {});
+    if (!pool && status !== 'sent') return res.status(503).json({ error: 'Dispatch is temporarily unavailable. Please call or text 443-578-1686.' });
+    if (pool) await pool.query('UPDATE service_leads SET notification_status=$1 WHERE id=$2', [status, lead.id]).catch(() => {});
     res.status(201).json({ ok: true, requestId: lead.id.slice(0, 8), notification: status });
   } catch (err) {
     console.error('Lead save failed', err.message);
