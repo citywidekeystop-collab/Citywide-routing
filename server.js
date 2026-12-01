@@ -137,11 +137,19 @@ async function notifyLead(lead) {
   if (process.env.LEAD_WEBHOOK_URL) {
     const json = JSON.stringify({ event: 'service.lead.created', lead });
     const headers = { 'content-type': 'application/json' };
+    const citywideDispatch = process.env.LEAD_WEBHOOK_URL === 'https://citywide-lead-dispatch.onrender.com/api/public-leads';
+    if (citywideDispatch) headers['x-lead-source'] = 'find-me-a-locksmith';
     if (process.env.LEAD_WEBHOOK_SECRET) {
       headers['x-lead-signature'] = createHmac('sha256', process.env.LEAD_WEBHOOK_SECRET).update(json).digest('hex');
     }
     attempts.push(fetch(process.env.LEAD_WEBHOOK_URL, { method: 'POST', headers, body: json, signal: AbortSignal.timeout(7000) })
-      .then(r => { if (!r.ok) throw new Error(`Webhook HTTP ${r.status}`); }));
+      .then(async r => {
+        if (!r.ok) throw new Error(`Webhook HTTP ${r.status}`);
+        if (citywideDispatch) {
+          const receipt = await r.json();
+          if (!receipt.ok || !receipt.leadId) throw new Error('Missing dispatch receipt');
+        }
+      }));
   }
   if (process.env.RESEND_API_KEY && process.env.FROM_EMAIL && process.env.DISPATCH_EMAIL) {
     const body = {
