@@ -83,3 +83,19 @@
 .top-lock-promotion{padding-top:8px;padding-bottom:8px}.top-lock-promotion .lock-offer{max-width:680px;margin:8px auto!important;background:#102344!important}.top-lock-promotion .offer-note{text-align:center}.offer-symbols{display:flex;justify-content:center;gap:12px;color:#ffda65}.offer-symbols .ui-icon{width:32px;height:32px}
 .offer-description{font-size:14px;line-height:1.5;color:#fff;max-width:440px;margin:auto}.top-lock-promotion .offer-action{margin-top:6px}
 .hero-copy .top-lock-promotion{width:100%;padding:0;margin:12px 0}.hero-copy h1{margin-bottom:18px}.match-banner strong,.match-banner span{display:block}
+.installation-offer {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  margin: 1rem auto;
+}
+.installation-offer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.installation-offer:focus-visible {
+  outline: 3px solid #245ee8;
+  outline-offset: 3px;
+}
+.hero-grid > * { min-width: 0; }
