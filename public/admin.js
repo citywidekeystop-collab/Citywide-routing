@@ -57,3 +57,5 @@ document.getElementById('refreshBtn').addEventListener('click',refresh);
 document.getElementById('searchLeads').addEventListener('input',render);
 document.getElementById('statusFilter').addEventListener('change',render);
 refresh();setInterval(refresh,20000);
+
+document.querySelectorAll('[data-command]:not([disabled])').forEach(btn=>btn.addEventListener('click',()=>{const target=btn.dataset.command;document.getElementById('statusFilter').value=statusTypes.includes(target)?target:'all';document.getElementById('searchLeads').value='';render();document.querySelector('.lead-table-wrap').scrollIntoView({behavior:'smooth'});}));
