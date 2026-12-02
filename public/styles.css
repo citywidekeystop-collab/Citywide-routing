@@ -141,3 +141,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-copy .eyebrow { animation: none; }
 }
+
+/* Blue-green LED and rotating shield */
+@keyframes service-request-neon {0%,100%{color:#63cfff;box-shadow:0 0 12px #168dff88}50%{color:#66ff9a;box-shadow:0 0 12px #00e86b88}}
+.site-header .brand-icon > svg{animation:finder-shield-spin 4s linear infinite;transform-origin:center;backface-visibility:visible}
+@keyframes finder-shield-spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.site-header .brand-icon > svg,.hero-copy .eyebrow{animation:none}}
