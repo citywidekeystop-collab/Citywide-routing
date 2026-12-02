@@ -271,7 +271,22 @@ app.patch('/api/admin/leads/:id', adminAuth, async (req, res) => {
 
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: 0 }));
 app.use((_, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
+async function submitPublicIndexNow() {
+  if (process.env.ENABLE_SEARCH_INDEXING !== 'true') return;
+  const origin = publicSiteUrl();
+  if (!origin) return;
+  const urlList = [...new Set(indexablePaths.map(p => origin + p))];
+  try {
+    const response = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST', headers: {'Content-Type':'application/json; charset=utf-8'},
+      body: JSON.stringify({host:new URL(origin).host,key:indexNowKey,keyLocation:origin+'/'+indexNowKey+'.txt',urlList}),
+      signal: AbortSignal.timeout(15000)
+    });
+    console.log('IndexNow submission: HTTP '+response.status+'; URLs: '+urlList.length);
+  } catch (err) { console.warn('IndexNow submission failed: '+err.message); }
+}
 const port = Number(process.env.PORT || 3000);
 initializeDb().then(() => app.listen(port, () => {
   console.log(`Licensed Locksmith Finder for Home & Business on port ${port}. Live submissions: ${requiredLive()}`);
+  if (process.env.SUBMIT_INDEXNOW_ON_START === 'true') setTimeout(submitPublicIndexNow, 3000).unref();
 })).catch(err => { console.error('Database initialization failed:', err.message); process.exit(1); });
