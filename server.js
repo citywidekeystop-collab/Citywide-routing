@@ -117,12 +117,24 @@ app.get('/robots.txt', (_, res) => {
   const origin = publicSiteUrl();
   res.type('text/plain').send(process.env.ENABLE_SEARCH_INDEXING !== 'true' ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ''}`);
 });
+const sitemapGroups = {
+  'geographic': generatedHarfordPaths,
+  'services': baseIndexablePaths.filter(p => p !== '/services/locksmith-near-me'),
+  'near-me': baseIndexablePaths.filter(p => p === '/services/locksmith-near-me')
+};
+const escapeXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 app.get('/sitemap.xml', (_, res) => {
   const origin = publicSiteUrl();
-  if (!origin) return res.status(503).type('text/plain').send('Set SITE_URL to the verified HTTPS website URL before publishing sitemap.');
-  const escapeXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const links = indexablePaths.map(p => `<url><loc>${escapeXml(origin + p)}</loc></url>`).join('');
-  res.type('application/xml').send(`<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${links}</urlset>`);
+  if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
+  const links = Object.keys(sitemapGroups).map(k => '<sitemap><loc>'+escapeXml(origin+'/sitemap-'+k+'.xml')+'</loc></sitemap>').join('');
+  res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</sitemapindex>');
+});
+app.get('/sitemap-:group.xml', (req, res) => {
+  const origin = publicSiteUrl();
+  if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
+  if (!Object.hasOwn(sitemapGroups, req.params.group)) return res.sendStatus(404);
+  const links = [...new Set(sitemapGroups[req.params.group])].map(p => '<url><loc>'+escapeXml(origin+p)+'</loc></url>').join('');
+  res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</urlset>');
 });
 
 app.get('/healthz', (_, res) => res.json({ status: 'ok' }));
