@@ -131,6 +131,7 @@ app.get('/sitemap.xml', (_, res) => {
 });
 app.get('/sitemap-images.xml', (_, res) => {
   const origin = publicSiteUrl();
+  if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
   const pages = ['/', '/lock-offer.html', '/promotions.html', ...baseIndexablePaths, ...generatedHarfordPaths];
   let ids=[];try{ids=JSON.parse(fs.readFileSync(path.join(__dirname,'public','promotion-manifest.json'),'utf8'));}catch{}
   const promoImages=ids.map(id=>'<image:image><image:loc>'+escapeXml(origin+'/images/promotions/'+id+'.png')+'</image:loc></image:image>').join('');
