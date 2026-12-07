@@ -115,7 +115,9 @@ app.use((req, res, next) => {
 });
 app.get('/robots.txt', (_, res) => {
   const origin = publicSiteUrl();
-  res.type('text/plain').send(process.env.ENABLE_SEARCH_INDEXING !== 'true' ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ''}`);
+  res.set('Cache-Control', 'public, max-age=300, must-revalidate');
+  const enabled = process.env.ENABLE_SEARCH_INDEXING === 'true';
+  res.type('text/plain; charset=utf-8').send(enabled ? 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /healthz\n'+(origin?'Sitemap: '+origin+'/sitemap.xml\nSitemap: '+origin+'/sitemap-images.xml\n':'') : 'User-agent: *\nDisallow: /\n');
 });
 const sitemapGroups = {
   'geographic': generatedHarfordPaths,
@@ -126,8 +128,9 @@ const escapeXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 app.get('/sitemap.xml', (_, res) => {
   const origin = publicSiteUrl();
   if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
-  const links = [...Object.keys(sitemapGroups), 'images'].map(k => '<sitemap><loc>'+escapeXml(origin+'/sitemap-'+k+'.xml')+'</loc></sitemap>').join('');
-  res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</sitemapindex>');
+  const links = [...new Set(indexablePaths)].map(p=>'<url><loc>'+escapeXml(origin+p)+'</loc></url>').join('');
+  res.set('Cache-Control', 'public, max-age=300, must-revalidate');
+  res.type('application/xml; charset=utf-8').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</urlset>');
 });
 app.get('/sitemap-images.xml', (_, res) => {
   const origin = publicSiteUrl();
@@ -135,15 +138,15 @@ app.get('/sitemap-images.xml', (_, res) => {
   const pages = ['/', '/lock-offer.html', '/promotions.html', ...baseIndexablePaths, ...generatedHarfordPaths];
   let ids=[];try{ids=JSON.parse(fs.readFileSync(path.join(__dirname,'public','promotion-manifest.json'),'utf8'));}catch{}
   const promoImages=ids.map(id=>'<image:image><image:loc>'+escapeXml(origin+'/images/promotions/'+id+'.png')+'</image:loc></image:image>').join('');
-  const links=[...new Set(pages)].map(p=>'<url><loc>'+escapeXml(origin+p)+'</loc><image:image><image:loc>'+escapeXml(origin+'/images/lock-installation-20-off.png')+'</image:loc></image:image>'+ (p==='/lock-offer.html'?'':promoImages)+'</url>').join('');
-  res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+links+'</urlset>');
+  const links=[...new Set(pages)].map(p=>'<url><loc>'+escapeXml(origin+p)+'</loc>'+ (p==='/promotions.html'?'':'<image:image><image:loc>'+escapeXml(origin+'/images/lock-installation-20-off.png')+'</image:loc></image:image>')+(p==='/lock-offer.html'?'':promoImages)+'</url>').join('');
+  res.set('Cache-Control','public, max-age=300, must-revalidate').type('application/xml; charset=utf-8').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+links+'</urlset>');
 });
 app.get('/sitemap-:group.xml', (req, res) => {
   const origin = publicSiteUrl();
   if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
   if (!Object.hasOwn(sitemapGroups, req.params.group)) return res.sendStatus(404);
   const links = [...new Set(sitemapGroups[req.params.group])].map(p => '<url><loc>'+escapeXml(origin+p)+'</loc></url>').join('');
-  res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</urlset>');
+  res.set('Cache-Control','public, max-age=300, must-revalidate').type('application/xml; charset=utf-8').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</urlset>');
 });
 
 app.get('/healthz', (_, res) => res.json({ status: 'ok' }));
