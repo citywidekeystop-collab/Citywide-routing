@@ -77,7 +77,7 @@ async function initializeDb() {
 }
 
 // SEO discovery: no invented canonical domain in preview mode.
-const baseIndexablePaths = ["/", "/services/locksmith-near-me", "/services/emergency-locksmith", "/services/car-lockout", "/services/house-lockout", "/services/lock-rekeying", "/services/lock-installation", "/services/car-key-replacement", "/services/commercial-locksmith"];
+const baseIndexablePaths = ["/", "/lock-offer.html", "/services/locksmith-near-me", "/services/emergency-locksmith", "/services/car-lockout", "/services/house-lockout", "/services/lock-rekeying", "/services/lock-installation", "/services/car-key-replacement", "/services/commercial-locksmith"];
 let generatedHarfordPaths = [];
 try {
   generatedHarfordPaths = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'harford-seo-manifest.json'), 'utf8'));
@@ -126,8 +126,16 @@ const escapeXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 app.get('/sitemap.xml', (_, res) => {
   const origin = publicSiteUrl();
   if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
-  const links = Object.keys(sitemapGroups).map(k => '<sitemap><loc>'+escapeXml(origin+'/sitemap-'+k+'.xml')+'</loc></sitemap>').join('');
+  const links = [...Object.keys(sitemapGroups), 'images'].map(k => '<sitemap><loc>'+escapeXml(origin+'/sitemap-'+k+'.xml')+'</loc></sitemap>').join('');
   res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+links+'</sitemapindex>');
+});
+app.get('/sitemap-images.xml', (_, res) => {
+  const origin = publicSiteUrl();
+  if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
+  const image = escapeXml(origin + '/images/lock-installation-20-off.png');
+  const pages = ['/', '/lock-offer.html', ...generatedHarfordPaths];
+  const links = [...new Set(pages)].map(p => '<url><loc>'+escapeXml(origin+p)+'</loc><image:image><image:loc>'+image+'</image:loc></image:image></url>').join('');
+  res.type('application/xml').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+links+'</urlset>');
 });
 app.get('/sitemap-:group.xml', (req, res) => {
   const origin = publicSiteUrl();
