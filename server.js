@@ -77,7 +77,7 @@ async function initializeDb() {
 }
 
 // SEO discovery: no invented canonical domain in preview mode.
-const baseIndexablePaths = ["/", "/lock-offer.html", "/services/locksmith-near-me", "/services/emergency-locksmith", "/services/car-lockout", "/services/house-lockout", "/services/lock-rekeying", "/services/lock-installation", "/services/car-key-replacement", "/services/commercial-locksmith"];
+const baseIndexablePaths = ["/", "/lock-offer.html", "/promotions.html", "/services/locksmith-near-me", "/services/emergency-locksmith", "/services/car-lockout", "/services/house-lockout", "/services/lock-rekeying", "/services/lock-installation", "/services/car-key-replacement", "/services/commercial-locksmith"];
 let generatedHarfordPaths = [];
 try {
   generatedHarfordPaths = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'harford-seo-manifest.json'), 'utf8'));
