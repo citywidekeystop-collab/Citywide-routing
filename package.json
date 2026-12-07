@@ -5,7 +5,7 @@
   "description": "Customer-first locksmith request platform",
   "main": "server.js",
   "scripts": {
-    "start": "node scripts/generate-harford-pages.js && node server.js",
+    "start": "node scripts/generate-harford-pages.js && node scripts/build-promotions.js && node server.js",
     "dev": "node --watch server.js",
     "check": "node --check server.js && node --check public/app.js && node --check public/admin.js && node --check scripts/generate-harford-pages.js"
   },
@@ -17,6 +17,7 @@
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
-    "pg": "^8.13.1"
+    "pg": "^8.13.1",
+    "sharp": "^0.34.5"
   }
 }
