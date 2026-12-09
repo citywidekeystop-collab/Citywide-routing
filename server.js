@@ -117,11 +117,17 @@ app.use((req, res, next) => {
   if (origin && indexablePaths.includes(req.path)) res.set('Link', '<' + origin + req.path + '>; rel="canonical"');
   next();
 });
+app.get('/index.html',(req,res)=>res.redirect(301,'/'+(req.originalUrl.includes('?')?req.originalUrl.slice(req.originalUrl.indexOf('?')):'')));
+app.get('/sitemap-index.xml',(_,res)=>{
+ const origin=publicSiteUrl();if(!origin||process.env.ENABLE_SEARCH_INDEXING!=='true')return res.sendStatus(503);
+ const paths=['/sitemap-services.xml','/sitemap-near-me.xml','/sitemap-geographic.xml','/sitemap-images.xml'];
+ res.set('Cache-Control','public, max-age=300').type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<sitemap><loc>'+escapeXml(origin+p)+'</loc></sitemap>').join('')+'</sitemapindex>');
+});
 app.get('/robots.txt', (_, res) => {
   const origin = publicSiteUrl();
   res.set('Cache-Control', 'public, max-age=300, must-revalidate');
   const enabled = process.env.ENABLE_SEARCH_INDEXING === 'true';
-  res.type('text/plain; charset=utf-8').send(enabled ? 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /healthz\n'+(origin?'Sitemap: '+origin+'/sitemap.xml\nSitemap: '+origin+'/sitemap-images.xml\n':'') : 'User-agent: *\nDisallow: /\n');
+  res.type('text/plain; charset=utf-8').send(enabled ? 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /healthz\n'+(origin?'Sitemap: '+origin+'/sitemap.xml\nSitemap: '+origin+'/sitemap-index.xml\nSitemap: '+origin+'/sitemap-images.xml\n':'') : 'User-agent: *\nDisallow: /\n');
 });
 const sitemapGroups = {
   'geographic': generatedHarfordPaths,
@@ -139,10 +145,21 @@ app.get('/sitemap.xml', (_, res) => {
 app.get('/sitemap-images.xml', (_, res) => {
   const origin = publicSiteUrl();
   if (!origin || process.env.ENABLE_SEARCH_INDEXING !== 'true') return res.sendStatus(503);
-  const pages = ['/', '/lock-offer.html', '/promotions.html', ...baseIndexablePaths, ...generatedHarfordPaths];
-  let ids=[];try{ids=JSON.parse(fs.readFileSync(path.join(__dirname,'public','promotion-manifest.json'),'utf8'));}catch{}
-  const promoImages=ids.map(id=>'<image:image><image:loc>'+escapeXml(origin+'/images/promotions/'+id+'.png')+'</image:loc></image:image>').join('');
-  const links=[...new Set(pages)].map(p=>'<url><loc>'+escapeXml(origin+p)+'</loc>'+ (p==='/promotions.html'?'':'<image:image><image:loc>'+escapeXml(origin+'/images/lock-installation-20-off.png')+'</image:loc></image:image>')+(p==='/lock-offer.html'?'':promoImages)+'</url>').join('');
+  const root=path.resolve(__dirname,'public');
+  const links=[...new Set(indexablePaths)].map(p=>{
+    const file=path.resolve(root,p==='/'?'index.html':p.slice(1));
+    if(!file.startsWith(root+path.sep))return '';
+    let html='';for(const candidate of [file,file+'.html',path.join(file,'index.html')]){try{if(fs.statSync(candidate).isFile()){html=fs.readFileSync(candidate,'utf8');break}}catch{}}
+    const images=new Set();
+    for(const tag of html.match(/<img\b[^>]*>/gi)||[]){
+      const m=tag.match(/\bsrc\s*=\s*["'](\/images\/[^"'?#]+)["']/i);
+      if(!m)continue;
+      const img=path.resolve(root,m[1].slice(1));if(!img.startsWith(root+path.sep))continue;
+      try{if(fs.statSync(img).isFile())images.add(m[1])}catch{}
+    }
+    if(!images.size)return '';
+    return '<url><loc>'+escapeXml(origin+p)+'</loc>'+[...images].map(i=>'<image:image><image:loc>'+escapeXml(origin+i)+'</image:loc></image:image>').join('')+'</url>';
+  }).join('');
   res.set('Cache-Control','public, max-age=300, must-revalidate').type('application/xml; charset=utf-8').send('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+links+'</urlset>');
 });
 app.get('/sitemap-:group.xml', (req, res) => {
