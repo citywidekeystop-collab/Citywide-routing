@@ -8,6 +8,9 @@ const { randomUUID, createHmac, timingSafeEqual } = require('crypto');
 const path = require('path');
 const fs = require('fs');
 
+const gaMeasurement= /^G-[A-Z0-9]{6,20}$/.test(process.env.GA4_MEASUREMENT_ID||'')?process.env.GA4_MEASUREMENT_ID:'';
+const clarityProject=/^[a-z0-9]{6,20}$/.test(process.env.CLARITY_PROJECT_ID||'')?process.env.CLARITY_PROJECT_ID:'';
+
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -15,11 +18,11 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
+      scriptSrc: ["'self'", ...(gaMeasurement?['https://www.googletagmanager.com']:[]), ...(clarityProject?['https://www.clarity.ms','https://*.clarity.ms']:[])],
       styleSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'https://cdn.shopify.com'],
+      imgSrc: ["'self'", 'data:', 'https://cdn.shopify.com', ...(gaMeasurement?['https://*.google-analytics.com','https://www.googletagmanager.com']:[]), ...(clarityProject?['https://*.clarity.ms']:[])],
       fontSrc: ["'self'"],
-      connectSrc: ["'self'"],
+      connectSrc: ["'self'", ...(gaMeasurement?['https://*.google-analytics.com','https://*.analytics.google.com','https://www.googletagmanager.com']:[]), ...(clarityProject?['https://*.clarity.ms','https://www.clarity.ms']:[])],
       frameAncestors: ["'none'"],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null
@@ -318,6 +321,30 @@ app.post('/api/visitor-event',rateLimit({windowMs:60000,limit:60,standardHeaders
  try{const response=await fetch('https://citywide-lead-dispatch.onrender.com/api/website-event',{method:'POST',headers:{'content-type':'application/json','x-lead-source':'find-me-a-locksmith','x-lead-signature':createHmac('sha256',process.env.LEAD_WEBHOOK_SECRET).update(body).digest('hex')},body,signal:AbortSignal.timeout(5000)});res.sendStatus(response.ok?204:503)}catch{res.sendStatus(503)}
 });
 
+
+app.get('/api/analytics-installation',(_q,r)=>r.set('Cache-Control','no-store').json({reachable:true,ga4Configured:!!gaMeasurement,clarityConfigured:!!clarityProject,consentRequired:true}));
+app.get('/external-analytics.js',(_q,r)=>{
+ r.set('Cache-Control','no-store').type('application/javascript').send('('+function(ga,cl){
+  if(!ga&&!cl)return;
+  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
+  try{const q=new URLSearchParams(location.search);if(q.get('cw_test')==='1'||(q.get('cw_test')!=='0'&&localStorage.getItem('cw_test_mode')==='1'))return}catch{return}
+  const add=(src)=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s)};
+  let loaded=false;
+  function enable(){if(loaded)return;loaded=true;
+   if(ga){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:''});add('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga));document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=/^tel:/i.test(h)?'call_click':/^sms:/i.test(h)?'text_click':/book appointment|schedule appointment|book now/i.test(a.textContent||'')?'booking_click':null;if(n)window.gtag('event',n,{page_path:location.pathname})},true)}
+   if(cl){window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});add('https://www.clarity.ms/tag/'+encodeURIComponent(cl))}
+  }
+  function start(){
+   const box=document.createElement('aside');box.setAttribute('aria-label','Optional analytics preferences');box.className='cw-analytics-preferences';
+   const message=document.createElement('p');message.textContent='Allow optional website analytics to help us improve our service? Your choice does not affect booking or contacting us.';
+   const yes=document.createElement('button'),no=document.createElement('button'),prefs=document.createElement('button');yes.textContent='Allow analytics';no.textContent='Decline';prefs.textContent='Analytics preferences';[yes,no,prefs].forEach(x=>x.type='button');box.append(message,yes,no);document.body.append(box,prefs);prefs.className='cw-analytics-choice';prefs.onclick=()=>{box.hidden=false};
+   function choose(v){try{localStorage.setItem('cw_optional_analytics',v)}catch{}box.hidden=true;if(v==='yes')enable();else if(loaded){if(ga){window['ga-disable-'+ga]=true;window.gtag?.('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})}if(cl)window.clarity?.('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});location.reload()}}
+   yes.onclick=()=>choose('yes');no.onclick=()=>choose('no');let v;try{v=localStorage.getItem('cw_optional_analytics')}catch{}if(v==='yes'){box.hidden=true;enable()}else if(v==='no')box.hidden=true;
+  }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
+ }.toString()+')('+JSON.stringify(gaMeasurement)+','+JSON.stringify(clarityProject)+');');
+});
+app.get('/external-analytics.css',(_q,r)=>r.type('text/css').send('.cw-analytics-preferences{position:fixed;bottom:90px;left:12px;right:12px;z-index:10000;max-width:450px;background:white;color:#10263f;border:1px solid #c2cedb;border-radius:12px;padding:14px;box-shadow:0 4px 20px #0003}.cw-analytics-preferences[hidden]{display:none}.cw-analytics-preferences button,.cw-analytics-choice{padding:8px 12px;margin:4px;border:1px solid #1255aa;border-radius:6px;background:#fff;color:#123c70;cursor:pointer}.cw-analytics-choice{display:block;margin:18px auto}'));
+
 function publicCallNumber(html){
  const saved=[];
  const protect=v=>{saved.push(v);return '___CW_SMS_'+(saved.length-1)+'___'};
@@ -332,7 +359,7 @@ function publicCallNumber(html){
 app.use((req,res,next)=>{
  if(!['GET','HEAD'].includes(req.method)||(!indexablePaths.includes(req.path)&&req.path!=='/index.html'&&!/\.html$/.test(req.path)))return next();
  const root=path.resolve(__dirname,'public');const file=path.resolve(root,req.path==='/'?'index.html':req.path.slice(1));if(!file.startsWith(root+path.sep))return next();
- for(const candidate of [file,file+'.html',path.join(file,'index.html')]){try{if(!fs.statSync(candidate).isFile())continue;const html=fs.readFileSync(candidate,'utf8');if(!/<\/head>/i.test(html))continue;return res.type('html').send(publicCallNumber(html).replace(/<\/head>/i,'<script defer src="/visitor-analytics.js"></script><link rel="stylesheet" href="/live-chat.css"><script defer src="/live-chat.js"></script></head>'))}catch{}}
+ for(const candidate of [file,file+'.html',path.join(file,'index.html')]){try{if(!fs.statSync(candidate).isFile())continue;const html=fs.readFileSync(candidate,'utf8');if(!/<\/head>/i.test(html))continue;return res.type('html').send(publicCallNumber(html).replace(/<\/head>/i,'<script defer src="/visitor-analytics.js"></script><link rel="stylesheet" href="/external-analytics.css"><script defer src="/external-analytics.js"></script><link rel="stylesheet" href="/live-chat.css"><script defer src="/live-chat.js"></script></head>'))}catch{}}
  next();
 });
 
