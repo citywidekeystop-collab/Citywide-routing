@@ -117,6 +117,7 @@ app.use((req, res, next) => {
   if (origin && indexablePaths.includes(req.path)) res.set('Link', '<' + origin + req.path + '>; rel="canonical"');
   next();
 });
+app.use((req,res,next)=>{if(req.method==='GET'&&indexablePaths.includes(req.path)){res.once('finish',()=>{if(res.statusCode===200)void observeSearchBot(req).catch(()=>{})})}next()});
 app.get('/index.html',(req,res)=>res.redirect(301,'/'+(req.originalUrl.includes('?')?req.originalUrl.slice(req.originalUrl.indexOf('?')):'')));
 app.get('/sitemap-index.xml',(_,res)=>{
  const origin=publicSiteUrl();if(!origin||process.env.ENABLE_SEARCH_INDEXING!=='true')return res.sendStatus(503);
@@ -381,23 +382,27 @@ app.use((req,res,next)=>{
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: 0 }));
+app.get('/api/seo-audit-summary',(_q,r)=>{r.set('Cache-Control','no-store');r.json({audit:{...auditResult,issues:undefined},bots:botCounts,indexNow:indexNowResult,running:auditRunning,retention:'Process memory; resets on restart'})});
 app.use((_, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
-async function submitPublicIndexNow() {
-  if (process.env.ENABLE_SEARCH_INDEXING !== 'true') return;
-  const origin = publicSiteUrl();
-  if (!origin) return;
-  const urlList = [...new Set(indexablePaths.map(p => origin + p))];
-  try {
-    const response = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST', headers: {'Content-Type':'application/json; charset=utf-8'},
-      body: JSON.stringify({host:new URL(origin).host,key:indexNowKey,keyLocation:origin+'/'+indexNowKey+'.txt',urlList}),
-      signal: AbortSignal.timeout(15000)
-    });
-    console.log('IndexNow submission: HTTP '+response.status+'; URLs: '+urlList.length);
-  } catch (err) { console.warn('IndexNow submission failed: '+err.message); }
+
+const seoDns=require('node:dns').promises,seoHash=require('node:crypto').createHash;
+let auditResult={status:'not run'},auditRunning=false,botCounts={},botCache=new Map(),submittedHashes=new Map(),indexNowResult={status:'not run'};
+const seoSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function seoRead(p){const root=path.resolve(__dirname,'public'),file=path.resolve(root,p==='/'?'index.html':p.slice(1));if(!file.startsWith(root+path.sep))return '';for(const c of [file,file+'.html',path.join(file,'index.html')])try{if(fs.statSync(c).isFile())return fs.readFileSync(c,'utf8')}catch{}return ''}
+async function verifySearchBot(ip,bot){const key=bot+':'+ip,old=botCache.get(key);if(old&&Date.now()-old.at<3600000)return old.ok;if(botCache.size>500)botCache.clear();let ok=false;try{const names=await seoDns.reverse(ip);for(const n of names){const host=n.toLowerCase().replace(/\.$/,'');if(!(bot==='Googlebot'?/(^|\.)googlebot\.com$|(^|\.)google\.com$/:/(^|\.)search\.msn\.com$/).test(host))continue;const addrs=await seoDns.lookup(host,{all:true});if(addrs.some(a=>a.address===ip)){ok=true;break}}}catch{}botCache.set(key,{at:Date.now(),ok});return ok}
+async function observeSearchBot(req){const ua=req.get('user-agent')||'',bot=/\bGooglebot\b/i.test(ua)?'Googlebot':/\bbingbot\b/i.test(ua)?'Bingbot':null;if(!bot)return;const ip=String(req.ip||'').replace(/^::ffff:/,'');if(!require('node:net').isIP(ip))return;if(await verifySearchBot(ip,bot)){const day=new Date().toISOString().slice(0,10);botCounts[day]??={Googlebot:0,Bingbot:0};botCounts[day][bot]++;for(const k of Object.keys(botCounts))if(k<new Date(Date.now()-30*86400000).toISOString().slice(0,10))delete botCounts[k]}}
+async function runSeoAudit(){
+ if(auditRunning)return;auditRunning=true;const origin=publicSiteUrl(),paths=[...new Set(indexablePaths)],issues=[],titles=new Map(),descs=new Map(),hashes=new Map();let scanned=0,images=0,links=0;const add=(p,issue)=>{issues.push({path:p,issue})};
+ try{
+ for(const p of paths){const html=seoRead(p);scanned++;if(!html){add(p,'Missing HTML file');continue}hashes.set(p,seoHash('sha256').update(html).digest('hex'));const title=(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]?.trim(),desc=(html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)/i)||[])[1]?.trim();for(const [value,map,label] of [[title,titles,'title'],[desc,descs,'description']]){if(!value)add(p,'Missing '+label);else if(map.has(value))add(p,'Duplicate '+label+' with '+map.get(value));else map.set(value,p)}if(!/<h1\b/i.test(html))add(p,'Missing H1');if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html))add(p,'HTML noindex');for(const tag of html.match(/<img\b[^>]*>/gi)||[]){images++;if(!/\balt\s*=/i.test(tag))add(p,'Image missing alt attribute');const src=(tag.match(/\bsrc=["'](\/images\/[^"'?#]+)/i)||[])[1];if(src&&!fs.existsSync(path.join(__dirname,'public',src)))add(p,'Missing image '+src)}for(const match of html.matchAll(/<a\b[^>]*href=["'](\/(?!\/)[^"'?#]*)/gi)){links++;const target=match[1];if(!paths.includes(target)&&!seoRead(target)&&!fs.existsSync(path.join(__dirname,'public',target)))add(p,'Unresolved internal link '+target)}if(scanned%20===0)await seoSleep(15)}
+ const checks={};if(origin){for(const p of ['/robots.txt','/sitemap.xml','/sitemap-index.xml','/sitemap-images.xml','/'])try{const r=await fetch(origin+p,{signal:AbortSignal.timeout(12000),headers:{'User-Agent':'Citywide-SEO-Audit/1.0'},redirect:'manual'});const body=await r.text();checks[p]={http:r.status,noindex:/noindex/i.test(r.headers.get('x-robots-tag')||''),...(p==='/robots.txt'?{blocked:/^Disallow:\s*\/\s*$/m.test(body)}:{})}}catch{checks[p]={http:null,error:'Public fetch failed'}}}
+ auditResult={status:'completed',at:new Date().toISOString(),scanned,images,links,issueCount:issues.length,issues:issues.slice(0,100),checks,indexingEnabled:process.env.ENABLE_SEARCH_INDEXING==='true',scope:'Local HTML and asset audit; live HTTP samples only'};
+ if(origin&&process.env.ENABLE_SEARCH_INDEXING==='true'&&process.env.SUBMIT_INDEXNOW_ON_START==='true'){const changed=[...hashes].filter(([p,h])=>submittedHashes.get(p)!==h).map(([p])=>p);if(changed.length){try{const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({host:new URL(origin).host,key:indexNowKey,keyLocation:origin+'/'+indexNowKey+'.txt',urlList:changed.map(p=>origin+p)}),signal:AbortSignal.timeout(15000)});indexNowResult={at:new Date().toISOString(),http:r.status,submitted:changed.length};if(r.status===200||r.status===202)for(const p of changed)submittedHashes.set(p,hashes.get(p))}catch{indexNowResult={status:'request failed',at:new Date().toISOString()}}}}
+ }catch(e){auditResult={status:'failed',at:new Date().toISOString()}}finally{auditRunning=false}
 }
+
 const port = Number(process.env.PORT || 3000);
 initializeDb().then(() => app.listen(port, () => {
   console.log(`Licensed Locksmith Finder for Home & Business on port ${port}. Live submissions: ${requiredLive()}`);
-  if (process.env.SUBMIT_INDEXNOW_ON_START === 'true') setTimeout(submitPublicIndexNow, 3000).unref();
+  setTimeout(runSeoAudit,15000).unref(); setInterval(runSeoAudit,86400000).unref();
 })).catch(err => { console.error('Database initialization failed:', err.message); process.exit(1); });
