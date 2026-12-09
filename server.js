@@ -293,6 +293,23 @@ app.patch('/api/admin/leads/:id', adminAuth, async (req, res) => {
   } catch { res.status(500).json({ error: 'Could not update request' }); }
 });
 
+
+app.get('/visitor-analytics.js',(_q,r)=>r.type('application/javascript').send("(()=>{if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;try{let id=sessionStorage.getItem('cw_session');if(!id){id=crypto.randomUUID();sessionStorage.setItem('cw_session',id)}const send=kind=>fetch('/api/visitor-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,path:location.pathname,session:id}),keepalive:true}).catch(()=>{});send('view');document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';if(/^tel:/i.test(h))send('call');else if(/^sms:/i.test(h))send('text');else if(/book appointment|schedule appointment|book now/i.test(a.textContent||'')||/booking|appointment/i.test(h))send('booking')},true)}catch{}})();"));
+
+app.post('/api/visitor-event',rateLimit({windowMs:60000,limit:60,standardHeaders:false,legacyHeaders:false}),async(req,res)=>{
+ const b=req.body||{},kind=b.kind,p=String(b.path||''),session=String(b.session||'');
+ if(!['view','call','text','booking'].includes(kind)||!/^\/[a-zA-Z0-9/_.-]{0,220}$/.test(p)||!/^[a-f0-9-]{36}$/.test(session)||!process.env.LEAD_WEBHOOK_SECRET)return res.sendStatus(400);
+ if(!indexablePaths.includes(p)&&p!=='/index.html')return res.sendStatus(204);
+ const body=JSON.stringify({kind,path:p,session});
+ try{const response=await fetch('https://citywide-lead-dispatch.onrender.com/api/website-event',{method:'POST',headers:{'content-type':'application/json','x-lead-source':'find-me-a-locksmith','x-lead-signature':createHmac('sha256',process.env.LEAD_WEBHOOK_SECRET).update(body).digest('hex')},body,signal:AbortSignal.timeout(5000)});res.sendStatus(response.ok?204:503)}catch{res.sendStatus(503)}
+});
+app.use((req,res,next)=>{
+ if(req.method!=='GET'||(!indexablePaths.includes(req.path)&&req.path!=='/index.html'))return next();
+ const file=path.join(__dirname,'public',req.path==='/'?'index.html':req.path.slice(1));
+ for(const candidate of [file,file+'.html',path.join(file,'index.html')]){try{if(!fs.statSync(candidate).isFile())continue;const html=fs.readFileSync(candidate,'utf8');if(!/<\/head>/i.test(html))continue;return res.type('html').send(html.replace(/<\/head>/i,'<script defer src="/visitor-analytics.js"></script></head>'))}catch{}}
+ next();
+});
+
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: 0 }));
 app.use((_, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 async function submitPublicIndexNow() {
