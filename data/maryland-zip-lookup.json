@@ -1,0 +1,3097 @@
+[
+  {
+    "zip_code": "20601",
+    "city": "Waldorf",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20602",
+    "city": "Waldorf",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20603",
+    "city": "Waldorf",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20604",
+    "city": "Waldorf",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20606",
+    "city": "Abell",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20607",
+    "city": "Accokeek",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20608",
+    "city": "Aquasco",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20609",
+    "city": "Avenue",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20610",
+    "city": "Barstow",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20611",
+    "city": "Bel Alton",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20612",
+    "city": "Benedict",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20613",
+    "city": "Brandywine",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20615",
+    "city": "Broomes Island",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20616",
+    "city": "Bryans Road",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20617",
+    "city": "Bryantown",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20618",
+    "city": "Bushwood",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20619",
+    "city": "California",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20620",
+    "city": "Callaway",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20621",
+    "city": "Chaptico",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20622",
+    "city": "Charlotte Hall",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20623",
+    "city": "Cheltenham",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20624",
+    "city": "Clements",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20625",
+    "city": "Cobb Island",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20626",
+    "city": "Coltons Point",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20627",
+    "city": "Compton",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20628",
+    "city": "Dameron",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20629",
+    "city": "Dowell",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20630",
+    "city": "Drayden",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20632",
+    "city": "Faulkner",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20634",
+    "city": "Great Mills",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20635",
+    "city": "Helen",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20636",
+    "city": "Hollywood",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20637",
+    "city": "Hughesville",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20639",
+    "city": "Huntingtown",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20640",
+    "city": "Indian Head",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20643",
+    "city": "Ironsides",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20645",
+    "city": "Issue",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20646",
+    "city": "La Plata",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20650",
+    "city": "Leonardtown",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20653",
+    "city": "Lexington Park",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20656",
+    "city": "Loveville",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20657",
+    "city": "Lusby",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20658",
+    "city": "Marbury",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20659",
+    "city": "Mechanicsville",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20660",
+    "city": "Morganza",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20661",
+    "city": "Mount Victoria",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20662",
+    "city": "Nanjemoy",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20664",
+    "city": "Newburg",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20667",
+    "city": "Park Hall",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20670",
+    "city": "Patuxent River",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20674",
+    "city": "Piney Point",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20675",
+    "city": "Pomfret",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20676",
+    "city": "Port Republic",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20677",
+    "city": "Port Tobacco",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20678",
+    "city": "Prince Frederick",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20680",
+    "city": "Ridge",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20682",
+    "city": "Rock Point",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20684",
+    "city": "Saint Inigoes",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20685",
+    "city": "Saint Leonard",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20686",
+    "city": "Saint Marys City",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20687",
+    "city": "Scotland",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20688",
+    "city": "Solomons",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20689",
+    "city": "Sunderland",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20690",
+    "city": "Tall Timbers",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20692",
+    "city": "Valley Lee",
+    "county": "Saint Mary's County"
+  },
+  {
+    "zip_code": "20693",
+    "city": "Welcome",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20695",
+    "city": "White Plains",
+    "county": "Charles County"
+  },
+  {
+    "zip_code": "20697",
+    "city": "Southern Md Facility",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20701",
+    "city": "Annapolis Junction",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "20703",
+    "city": "Lanham",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20704",
+    "city": "Beltsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20705",
+    "city": "Beltsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20706",
+    "city": "Lanham",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20707",
+    "city": "Laurel",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20708",
+    "city": "Laurel",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20709",
+    "city": "Laurel",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20710",
+    "city": "Bladensburg",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20711",
+    "city": "Lothian",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20712",
+    "city": "Mount Rainier",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20714",
+    "city": "North Beach",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20715",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20716",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20717",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20718",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20719",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20720",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20721",
+    "city": "Bowie",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20722",
+    "city": "Brentwood",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20723",
+    "city": "Laurel",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "20724",
+    "city": "Laurel",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20725",
+    "city": "Laurel",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20726",
+    "city": "Laurel",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20731",
+    "city": "Capitol Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20732",
+    "city": "Chesapeake Beach",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20733",
+    "city": "Churchton",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20735",
+    "city": "Clinton",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20736",
+    "city": "Owings",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20737",
+    "city": "Riverdale",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20738",
+    "city": "Riverdale",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20740",
+    "city": "College Park",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20741",
+    "city": "College Park",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20742",
+    "city": "College Park",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20743",
+    "city": "Capitol Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20744",
+    "city": "Fort Washington",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20745",
+    "city": "Oxon Hill",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20746",
+    "city": "Suitland",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20747",
+    "city": "District Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20748",
+    "city": "Temple Hills",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20749",
+    "city": "Fort Washington",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20750",
+    "city": "Oxon Hill",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20751",
+    "city": "Deale",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20752",
+    "city": "Suitland",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20753",
+    "city": "District Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20754",
+    "city": "Dunkirk",
+    "county": "Calvert County"
+  },
+  {
+    "zip_code": "20755",
+    "city": "Fort George G Meade",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20757",
+    "city": "Temple Hills",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20758",
+    "city": "Friendship",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20759",
+    "city": "Fulton",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "20762",
+    "city": "Andrews Air Force Base",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20763",
+    "city": "Savage",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "20764",
+    "city": "Shady Side",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20765",
+    "city": "Galesville",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20768",
+    "city": "Greenbelt",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20769",
+    "city": "Glenn Dale",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20770",
+    "city": "Greenbelt",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20771",
+    "city": "Greenbelt",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20772",
+    "city": "Upper Marlboro",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20773",
+    "city": "Upper Marlboro",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20774",
+    "city": "Upper Marlboro",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20775",
+    "city": "Upper Marlboro",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20776",
+    "city": "Harwood",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20777",
+    "city": "Highland",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "20778",
+    "city": "West River",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20779",
+    "city": "Tracys Landing",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "20781",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20782",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20783",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20784",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20785",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20787",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20788",
+    "city": "Hyattsville",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20790",
+    "city": "Capitol Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20791",
+    "city": "Capitol Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20792",
+    "city": "Upper Marlboro",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20794",
+    "city": "Jessup",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "20797",
+    "city": "Southern Md Facility",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20799",
+    "city": "Capitol Heights",
+    "county": "Prince George's County"
+  },
+  {
+    "zip_code": "20810",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20811",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20812",
+    "city": "Glen Echo",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20813",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20814",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20815",
+    "city": "Chevy Chase",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20816",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20817",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20818",
+    "city": "Cabin John",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20824",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20825",
+    "city": "Chevy Chase",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20827",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20830",
+    "city": "Olney",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20832",
+    "city": "Olney",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20833",
+    "city": "Brookeville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20837",
+    "city": "Poolesville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20838",
+    "city": "Barnesville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20839",
+    "city": "Beallsville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20841",
+    "city": "Boyds",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20842",
+    "city": "Dickerson",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20847",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20848",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20849",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20850",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20851",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20852",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20853",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20854",
+    "city": "Potomac",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20855",
+    "city": "Derwood",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20857",
+    "city": "Rockville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20859",
+    "city": "Potomac",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20860",
+    "city": "Sandy Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20861",
+    "city": "Ashton",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20862",
+    "city": "Brinklow",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20866",
+    "city": "Burtonsville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20868",
+    "city": "Spencerville",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20871",
+    "city": "Clarksburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20872",
+    "city": "Damascus",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20874",
+    "city": "Germantown",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20875",
+    "city": "Germantown",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20876",
+    "city": "Germantown",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20877",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20878",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20879",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20880",
+    "city": "Washington Grove",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20882",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20883",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20884",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20885",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20886",
+    "city": "Montgomery Village",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20889",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20891",
+    "city": "Kensington",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20892",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20894",
+    "city": "Bethesda",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20895",
+    "city": "Kensington",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20896",
+    "city": "Garrett Park",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20897",
+    "city": "Suburb Maryland Fac",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20898",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20899",
+    "city": "Gaithersburg",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20901",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20902",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20903",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20904",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20905",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20906",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20907",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20908",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20910",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20911",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20912",
+    "city": "Takoma Park",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20913",
+    "city": "Takoma Park",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20914",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20915",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20916",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20918",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20993",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "20997",
+    "city": "Silver Spring",
+    "county": "Montgomery County"
+  },
+  {
+    "zip_code": "21001",
+    "city": "Aberdeen",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21005",
+    "city": "Aberdeen Proving Ground",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21009",
+    "city": "Abingdon",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21010",
+    "city": "Gunpowder",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21012",
+    "city": "Arnold",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21013",
+    "city": "Baldwin",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21014",
+    "city": "Bel Air",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21015",
+    "city": "Bel Air",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21017",
+    "city": "Belcamp",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21018",
+    "city": "Benson",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21020",
+    "city": "Boring",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21022",
+    "city": "Brooklandville",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21023",
+    "city": "Butler",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21027",
+    "city": "Chase",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21028",
+    "city": "Churchville",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21029",
+    "city": "Clarksville",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21030",
+    "city": "Cockeysville",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21031",
+    "city": "Hunt Valley",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21032",
+    "city": "Crownsville",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21034",
+    "city": "Darlington",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21035",
+    "city": "Davidsonville",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21036",
+    "city": "Dayton",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21037",
+    "city": "Edgewater",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21040",
+    "city": "Edgewood",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21041",
+    "city": "Ellicott City",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21042",
+    "city": "Ellicott City",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21043",
+    "city": "Ellicott City",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21044",
+    "city": "Columbia",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21045",
+    "city": "Columbia",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21046",
+    "city": "Columbia",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21047",
+    "city": "Fallston",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21048",
+    "city": "Finksburg",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21050",
+    "city": "Forest Hill",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21051",
+    "city": "Fork",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21052",
+    "city": "Fort Howard",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21053",
+    "city": "Freeland",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21054",
+    "city": "Gambrills",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21056",
+    "city": "Gibson Island",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21057",
+    "city": "Glen Arm",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21060",
+    "city": "Glen Burnie",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21061",
+    "city": "Glen Burnie",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21062",
+    "city": "Glen Burnie",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21065",
+    "city": "Hunt Valley",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21071",
+    "city": "Glyndon",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21074",
+    "city": "Hampstead",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21075",
+    "city": "Elkridge",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21076",
+    "city": "Hanover",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21077",
+    "city": "Harmans",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21078",
+    "city": "Havre De Grace",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21082",
+    "city": "Hydes",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21084",
+    "city": "Jarrettsville",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21085",
+    "city": "Joppa",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21087",
+    "city": "Kingsville",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21088",
+    "city": "Lineboro",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21090",
+    "city": "Linthicum Heights",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21092",
+    "city": "Long Green",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21093",
+    "city": "Lutherville Timonium",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21094",
+    "city": "Lutherville Timonium",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21098",
+    "city": "Hanover",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21102",
+    "city": "Manchester",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21104",
+    "city": "Marriottsville",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21105",
+    "city": "Maryland Line",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21106",
+    "city": "Mayo",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21108",
+    "city": "Millersville",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21111",
+    "city": "Monkton",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21113",
+    "city": "Odenton",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21114",
+    "city": "Crofton",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21117",
+    "city": "Owings Mills",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21120",
+    "city": "Parkton",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21122",
+    "city": "Pasadena",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21123",
+    "city": "Pasadena",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21128",
+    "city": "Perry Hall",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21130",
+    "city": "Perryman",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21131",
+    "city": "Phoenix",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21132",
+    "city": "Pylesville",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21133",
+    "city": "Randallstown",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21136",
+    "city": "Reisterstown",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21139",
+    "city": "Riderwood",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21140",
+    "city": "Riva",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21144",
+    "city": "Severn",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21146",
+    "city": "Severna Park",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21150",
+    "city": "Simpsonville",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21152",
+    "city": "Sparks Glencoe",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21153",
+    "city": "Stevenson",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21154",
+    "city": "Street",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21155",
+    "city": "Upperco",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21156",
+    "city": "Upper Falls",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21157",
+    "city": "Westminster",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21158",
+    "city": "Westminster",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21160",
+    "city": "Whiteford",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21161",
+    "city": "White Hall",
+    "county": "Harford County"
+  },
+  {
+    "zip_code": "21162",
+    "city": "White Marsh",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21163",
+    "city": "Woodstock",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21201",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21202",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21203",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21204",
+    "city": "Towson",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21205",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21206",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21207",
+    "city": "Gwynn Oak",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21208",
+    "city": "Pikesville",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21209",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21210",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21211",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21212",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21213",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21214",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21215",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21216",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21217",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21218",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21219",
+    "city": "Sparrows Point",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21220",
+    "city": "Middle River",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21221",
+    "city": "Essex",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21222",
+    "city": "Dundalk",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21223",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21224",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21225",
+    "city": "Brooklyn",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21226",
+    "city": "Curtis Bay",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21227",
+    "city": "Halethorpe",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21228",
+    "city": "Catonsville",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21229",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21230",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21231",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21233",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21234",
+    "city": "Parkville",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21235",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21236",
+    "city": "Nottingham",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21237",
+    "city": "Rosedale",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21239",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21240",
+    "city": "Baltimore",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21241",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21244",
+    "city": "Windsor Mill",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21250",
+    "city": "Baltimore",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21251",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21252",
+    "city": "Baltimore",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21263",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21264",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21265",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21268",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21270",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21273",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21274",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21275",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21278",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21279",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21280",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21281",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21282",
+    "city": "Baltimore",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21283",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21284",
+    "city": "Baltimore",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21285",
+    "city": "Baltimore",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21286",
+    "city": "Towson",
+    "county": "Baltimore County"
+  },
+  {
+    "zip_code": "21287",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21288",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21289",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21290",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21297",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21298",
+    "city": "Baltimore",
+    "county": "Baltimore City"
+  },
+  {
+    "zip_code": "21401",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21402",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21403",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21404",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21405",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21409",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21411",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21412",
+    "city": "Annapolis",
+    "county": "Anne Arundel County"
+  },
+  {
+    "zip_code": "21501",
+    "city": "Cumberland",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21502",
+    "city": "Cumberland",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21503",
+    "city": "Cumberland",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21504",
+    "city": "Cumberland",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21505",
+    "city": "Cumberland",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21520",
+    "city": "Accident",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21521",
+    "city": "Barton",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21522",
+    "city": "Bittinger",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21523",
+    "city": "Bloomington",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21524",
+    "city": "Corriganville",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21528",
+    "city": "Eckhart Mines",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21529",
+    "city": "Ellerslie",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21530",
+    "city": "Flintstone",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21531",
+    "city": "Friendsville",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21532",
+    "city": "Frostburg",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21536",
+    "city": "Grantsville",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21538",
+    "city": "Kitzmiller",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21539",
+    "city": "Lonaconing",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21540",
+    "city": "Luke",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21541",
+    "city": "Mc Henry",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21542",
+    "city": "Midland",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21543",
+    "city": "Midlothian",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21545",
+    "city": "Mount Savage",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21550",
+    "city": "Oakland",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21555",
+    "city": "Oldtown",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21556",
+    "city": "Pinto",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21557",
+    "city": "Rawlings",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21560",
+    "city": "Spring Gap",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21561",
+    "city": "Swanton",
+    "county": "Garrett County"
+  },
+  {
+    "zip_code": "21562",
+    "city": "Westernport",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21601",
+    "city": "Easton",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21606",
+    "city": "Easton",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21607",
+    "city": "Barclay",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21609",
+    "city": "Bethlehem",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21610",
+    "city": "Betterton",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21612",
+    "city": "Bozman",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21613",
+    "city": "Cambridge",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21617",
+    "city": "Centreville",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21619",
+    "city": "Chester",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21620",
+    "city": "Chestertown",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21622",
+    "city": "Church Creek",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21623",
+    "city": "Church Hill",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21624",
+    "city": "Claiborne",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21625",
+    "city": "Cordova",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21626",
+    "city": "Crapo",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21627",
+    "city": "Crocheron",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21628",
+    "city": "Crumpton",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21629",
+    "city": "Denton",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21631",
+    "city": "East New Market",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21632",
+    "city": "Federalsburg",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21634",
+    "city": "Fishing Creek",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21635",
+    "city": "Galena",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21636",
+    "city": "Goldsboro",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21638",
+    "city": "Grasonville",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21639",
+    "city": "Greensboro",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21640",
+    "city": "Henderson",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21641",
+    "city": "Hillsboro",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21643",
+    "city": "Hurlock",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21644",
+    "city": "Ingleside",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21645",
+    "city": "Kennedyville",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21647",
+    "city": "Mcdaniel",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21648",
+    "city": "Madison",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21649",
+    "city": "Marydel",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21650",
+    "city": "Massey",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21651",
+    "city": "Millington",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21652",
+    "city": "Neavitt",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21653",
+    "city": "Newcomb",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21654",
+    "city": "Oxford",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21655",
+    "city": "Preston",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21656",
+    "city": "Price",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21657",
+    "city": "Queen Anne",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21658",
+    "city": "Queenstown",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21659",
+    "city": "Rhodesdale",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21660",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21661",
+    "city": "Rock Hall",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21662",
+    "city": "Royal Oak",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21663",
+    "city": "Saint Michaels",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21664",
+    "city": "Secretary",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21665",
+    "city": "Sherwood",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21666",
+    "city": "Stevensville",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21667",
+    "city": "Still Pond",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21668",
+    "city": "Sudlersville",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21669",
+    "city": "Taylors Island",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21670",
+    "city": "Templeville",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21671",
+    "city": "Tilghman",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21672",
+    "city": "Toddville",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21673",
+    "city": "Trappe",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21675",
+    "city": "Wingate",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21676",
+    "city": "Wittman",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21677",
+    "city": "Woolford",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21678",
+    "city": "Worton",
+    "county": "Kent County"
+  },
+  {
+    "zip_code": "21679",
+    "city": "Wye Mills",
+    "county": "Talbot County"
+  },
+  {
+    "zip_code": "21681",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21682",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21683",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21684",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21685",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21686",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21687",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21688",
+    "city": "Ridgely",
+    "county": "Caroline County"
+  },
+  {
+    "zip_code": "21690",
+    "city": "Chestertown",
+    "county": "Queen Anne's County"
+  },
+  {
+    "zip_code": "21701",
+    "city": "Frederick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21702",
+    "city": "Frederick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21703",
+    "city": "Frederick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21704",
+    "city": "Frederick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21705",
+    "city": "Frederick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21709",
+    "city": "Frederick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21710",
+    "city": "Adamstown",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21711",
+    "city": "Big Pool",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21713",
+    "city": "Boonsboro",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21714",
+    "city": "Braddock Heights",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21715",
+    "city": "Brownsville",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21716",
+    "city": "Brunswick",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21717",
+    "city": "Buckeystown",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21718",
+    "city": "Burkittsville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21719",
+    "city": "Cascade",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21720",
+    "city": "Cavetown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21721",
+    "city": "Chewsville",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21722",
+    "city": "Clear Spring",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21723",
+    "city": "Cooksville",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21727",
+    "city": "Emmitsburg",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21733",
+    "city": "Fairplay",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21734",
+    "city": "Funkstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21737",
+    "city": "Glenelg",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21738",
+    "city": "Glenwood",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21740",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21741",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21742",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21746",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21747",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21748",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21749",
+    "city": "Hagerstown",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21750",
+    "city": "Hancock",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21754",
+    "city": "Ijamsville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21755",
+    "city": "Jefferson",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21756",
+    "city": "Keedysville",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21757",
+    "city": "Keymar",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21758",
+    "city": "Knoxville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21759",
+    "city": "Ladiesburg",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21762",
+    "city": "Libertytown",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21765",
+    "city": "Lisbon",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21766",
+    "city": "Little Orleans",
+    "county": "Allegany County"
+  },
+  {
+    "zip_code": "21767",
+    "city": "Maugansville",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21769",
+    "city": "Middletown",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21770",
+    "city": "Monrovia",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21771",
+    "city": "Mount Airy",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21773",
+    "city": "Myersville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21774",
+    "city": "New Market",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21775",
+    "city": "New Midway",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21776",
+    "city": "New Windsor",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21777",
+    "city": "Point Of Rocks",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21778",
+    "city": "Rocky Ridge",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21779",
+    "city": "Rohrersville",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21780",
+    "city": "Sabillasville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21781",
+    "city": "Saint James",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21782",
+    "city": "Sharpsburg",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21783",
+    "city": "Smithsburg",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21784",
+    "city": "Sykesville",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21787",
+    "city": "Taneytown",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21788",
+    "city": "Thurmont",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21790",
+    "city": "Tuscarora",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21791",
+    "city": "Union Bridge",
+    "county": "Carroll County"
+  },
+  {
+    "zip_code": "21792",
+    "city": "Unionville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21793",
+    "city": "Walkersville",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21794",
+    "city": "West Friendship",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21795",
+    "city": "Williamsport",
+    "county": "Washington County"
+  },
+  {
+    "zip_code": "21797",
+    "city": "Woodbine",
+    "county": "Howard County"
+  },
+  {
+    "zip_code": "21798",
+    "city": "Woodsboro",
+    "county": "Frederick County"
+  },
+  {
+    "zip_code": "21801",
+    "city": "Salisbury",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21802",
+    "city": "Salisbury",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21803",
+    "city": "Salisbury",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21804",
+    "city": "Salisbury",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21810",
+    "city": "Allen",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21811",
+    "city": "Berlin",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21813",
+    "city": "Bishopville",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21814",
+    "city": "Bivalve",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21817",
+    "city": "Crisfield",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21821",
+    "city": "Deal Island",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21822",
+    "city": "Eden",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21824",
+    "city": "Ewell",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21826",
+    "city": "Fruitland",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21829",
+    "city": "Girdletree",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21830",
+    "city": "Hebron",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21835",
+    "city": "Linkwood",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21836",
+    "city": "Manokin",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21837",
+    "city": "Mardela Springs",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21838",
+    "city": "Marion Station",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21840",
+    "city": "Nanticoke",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21841",
+    "city": "Newark",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21842",
+    "city": "Ocean City",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21843",
+    "city": "Ocean City",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21849",
+    "city": "Parsonsburg",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21850",
+    "city": "Pittsville",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21851",
+    "city": "Pocomoke City",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21852",
+    "city": "Powellville",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21853",
+    "city": "Princess Anne",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21856",
+    "city": "Quantico",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21857",
+    "city": "Rehobeth",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21861",
+    "city": "Sharptown",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21862",
+    "city": "Showell",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21863",
+    "city": "Snow Hill",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21864",
+    "city": "Stockton",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21865",
+    "city": "Tyaskin",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21866",
+    "city": "Tylerton",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21867",
+    "city": "Upper Fairmount",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21869",
+    "city": "Vienna",
+    "county": "Dorchester County"
+  },
+  {
+    "zip_code": "21871",
+    "city": "Westover",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21872",
+    "city": "Whaleyville",
+    "county": "Worcester County"
+  },
+  {
+    "zip_code": "21874",
+    "city": "Willards",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21875",
+    "city": "Delmar",
+    "county": "Wicomico County"
+  },
+  {
+    "zip_code": "21890",
+    "city": "Westover",
+    "county": "Somerset County"
+  },
+  {
+    "zip_code": "21901",
+    "city": "North East",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21902",
+    "city": "Perry Point",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21903",
+    "city": "Perryville",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21904",
+    "city": "Port Deposit",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21911",
+    "city": "Rising Sun",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21912",
+    "city": "Warwick",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21913",
+    "city": "Cecilton",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21914",
+    "city": "Charlestown",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21915",
+    "city": "Chesapeake City",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21916",
+    "city": "Childs",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21917",
+    "city": "Colora",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21918",
+    "city": "Conowingo",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21919",
+    "city": "Earleville",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21920",
+    "city": "Elk Mills",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21921",
+    "city": "Elkton",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21922",
+    "city": "Elkton",
+    "county": "Cecil County"
+  },
+  {
+    "zip_code": "21930",
+    "city": "Georgetown",
+    "county": "Cecil County"
+  }
+]
