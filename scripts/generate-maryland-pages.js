@@ -14,6 +14,7 @@ const services = [
 ];
 const out = path.join(root,'public','maryland');
 const phone='4435781686';
+const dispatchPhone='8776196562';
 const href=(zip,slug)=>'/maryland/'+zip+'/'+slug;
 const layout=(title,content)=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>'+esc(title)+' | Find Me a Locksmith</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/harford-seo.css"><link rel="stylesheet" href="/maryland/coverage.css"></head><body><main class="hf-main md-coverage"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/maryland/">Maryland ZIP directory</a></nav>'+content+'<footer><p>Find Me a Locksmith is a referral service, not a locksmith provider. Coverage and pricing are confirmed before dispatch.</p></footer></main></body></html>';
 function generate(){
@@ -33,7 +34,8 @@ function generate(){
    const images=svc.images.map(([name,alt])=>'<figure><img loading="lazy" decoding="async" src="/images/promotions/'+name+'.png" alt="'+esc(alt)+'"><figcaption>'+esc(alt)+'</figcaption></figure>').join('');
    const related=services.filter(x=>x.slug!==svc.slug).map(x=>'<a href="'+href(zip,x.slug)+'">'+esc(x.title)+'</a>').join(' · ');
    const message=encodeURIComponent('Please confirm availability and a quote for '+svc.title+' at '+place+'. My service street address is: ');
-   const content='<header class="hf-hero"><p>'+esc(row.county)+' · '+zip+'</p><h1>'+esc(svc.title+' in '+place)+'</h1><p>'+esc(svc.intro)+'</p><p>Service requests accepted for review; technician availability has not been verified for this ZIP.</p><div class="hf-actions"><a class="hf-call" href="tel:+1'+phone+'">Call 443-578-1686</a><a class="hf-text" href="sms:+1'+phone+'?body='+message+'">Text for availability</a></div></header><section class="hf-section"><h2>Before requesting service</h2><p>'+esc(svc.guide)+'</p><p>Give the complete street address and request a confirmed total and arrival estimate. Online booking is not currently offered on these pages.</p></section><section class="hf-section"><h2>Service examples</h2><p>Promotional illustrations, not photographs of completed local jobs.</p><div class="md-gallery">'+images+'</div></section><section class="hf-section"><h2>Other services for '+esc(place)+'</h2><p>'+related+'</p></section>';
+   const request='/?job='+encodeURIComponent(svc.job)+'&zip='+zip+'&city='+encodeURIComponent(row.city)+'&source='+encodeURIComponent('maryland-'+zip+'-'+svc.slug)+'#request';
+   const content='<header class="hf-hero"><p>'+esc(row.county)+' · '+zip+'</p><h1>'+esc(svc.title+' in '+place)+'</h1><p>'+esc(svc.intro)+'</p><p>Service requests accepted for review; technician availability has not been verified for this ZIP.</p><div class="hf-actions"><a class="hf-call" href="tel:+1'+dispatchPhone+'">Call 877-619-6562</a><a class="hf-text" href="sms:+1'+phone+'?body='+message+'">Text for availability</a><a class="hf-request" href="'+request+'">Request service online</a></div></header><section class="hf-section"><h2>Before requesting service</h2><p>'+esc(svc.guide)+'</p><p>Give the complete street address and request a confirmed total and arrival estimate. An online request is not a confirmed appointment; wait for dispatch to confirm.</p></section><section class="hf-section"><h2>Service examples</h2><p>Promotional illustrations, not photographs of completed local jobs.</p><div class="md-gallery">'+images+'</div></section><section class="hf-section"><h2>Other services for '+esc(place)+'</h2><p>'+related+'</p></section>';
    fs.writeFileSync(path.join(folder,svc.slug+'.html'),layout(svc.title+' in '+place,content));manifest.push(href(zip,svc.slug));
   }
  }
@@ -42,7 +44,7 @@ function generate(){
  fs.writeFileSync(path.join(out,'coverage.css'),'.md-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}.md-gallery figure{margin:0}.md-gallery img{display:block;width:100%;height:auto;border-radius:12px}.md-coverage li{margin:12px 0;line-height:1.6}.md-coverage a{overflow-wrap:anywhere}');
  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({postal:rows.length,geographic:geo.size,servicePages:manifest.length,paths:manifest,indexing:'disabled_pending_review'},null,2));
  if(manifest.length!==geo.size*services.length||new Set(manifest).size!==manifest.length)throw Error('Unexpected page count');
- for(const p of manifest){const file=path.join(root,'public',p+'.html');const html=fs.readFileSync(file,'utf8');if(!html.includes('noindex,follow')||!html.includes('tel:+14435781686')||(html.match(/<img /g)||[]).length!==3)throw Error('Page validation failed: '+p);}
+ for(const p of manifest){const file=path.join(root,'public',p+'.html');const html=fs.readFileSync(file,'utf8');if(!html.includes('noindex,follow')||!html.includes('tel:+18776196562')||(html.match(/<img /g)||[]).length!==3)throw Error('Page validation failed: '+p);}
  console.log('Maryland preview: '+manifest.length+' service pages, '+rows.length+' directory ZIPs, 24 jurisdictions; noindex pending quality and service verification.');
 }
 if(require.main===module)generate();
