@@ -33,6 +33,7 @@ app.use(express.json({ limit: '20kb' }));
 // Keep the incomplete preview out of search results until real requests can be received.
 app.use((req, res, next) => {
   if (process.env.ENABLE_SEARCH_INDEXING !== 'true' || /^\/(?:admin|api|healthz)(?:\/|$)/i.test(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  else if (/^\/maryland(?:\/|$)/i.test(req.path)) res.set('X-Robots-Tag', 'noindex, follow');
   next();
 });
 
@@ -375,7 +376,7 @@ function publicCallNumber(html){
 }
 
 app.use((req,res,next)=>{
- if(!['GET','HEAD'].includes(req.method)||(!indexablePaths.includes(req.path)&&req.path!=='/index.html'&&!/\.html$/.test(req.path)))return next();
+ if(!['GET','HEAD'].includes(req.method)||(!indexablePaths.includes(req.path)&&req.path!=='/index.html'&&!/\.html$/.test(req.path)&&!/^\/maryland(?:\/|$)/i.test(req.path)))return next();
  const root=path.resolve(__dirname,'public');const file=path.resolve(root,req.path==='/'?'index.html':req.path.slice(1));if(!file.startsWith(root+path.sep))return next();
  for(const candidate of [file,file+'.html',path.join(file,'index.html')]){try{if(!fs.statSync(candidate).isFile())continue;const html=fs.readFileSync(candidate,'utf8');if(!/<\/head>/i.test(html))continue;return res.type('html').send(publicCallNumber(html).replace(/<\/head>/i,'<script defer src="/visitor-analytics.js"></script><link rel="stylesheet" href="/external-analytics.css"><script defer src="/external-analytics.js"></script><link rel="stylesheet" href="/live-chat.css"><script defer src="/live-chat.js"></script></head>'))}catch{}}
  next();
